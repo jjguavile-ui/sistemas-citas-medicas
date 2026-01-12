@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Web de Gestión de Citas Médicas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            background-color: #2c7be5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1a5fc3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .info {
+            background-color: #e9f2ff;
+            padding: 15px;
+            border-left: 4px solid #2c7be5;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Sistema Web de Gestión de Citas Médicas</h1>
+
+    <div class="info">
+        Sistema desarrollado como proyecto académico de Calidad de Software.
+        Permite registrar y visualizar citas médicas, priorizando usabilidad,
+        funcionalidad y confiabilidad (ISO/IEC 9126).
+    </div>
+
+    <h2>Registrar Cita</h2>
+
+    <label>Paciente</label>
+    <select id="paciente">
+        <option>Juan Pérez</option>
+        <option>María Gómez</option>
+        <option>Carlos López</option>
+    </select>
+
+    <label>Fecha</label>
+    <input type="date" id="fecha">
+
+    <label>Hora</label>
+    <input type="time" id="hora">
+
+    <button onclick="guardarCita()">Guardar Cita</button>
+
+    <h2>Citas Registradas</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Paciente</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+            </tr>
+        </thead>
+        <tbody id="tablaCitas"></tbody>
+    </table>
+
+    <div class="footer">
+        Sistema publicado en GitHub Pages – Proyecto académico
+    </div>
+
+</div>
+
+<script>
+    function guardarCita() {
+        const paciente = document.getElementById("paciente").value;
+        const fecha = document.getElementById("fecha").value;
+        const hora = document.getElementById("hora").value;
+
+        if (!fecha || !hora) {
+            alert("Por favor complete todos los campos");
+            return;
+        }
+
+        const citas = JSON.parse(localStorage.getItem("citas")) || [];
+        citas.push({ paciente, fecha, hora });
+        localStorage.setItem("citas", JSON.stringify(citas));
+
+        cargarCitas();
+        document.getElementById("fecha").value = "";
+        document.getElementById("hora").value = "";
+    }
+
+    function cargarCitas() {
+        const citas = JSON.parse(localStorage.getItem("citas")) || [];
+        const tabla = document.getElementById("tablaCitas");
+        tabla.innerHTML = "";
+
+        citas.forEach(c => {
+            tabla.innerHTML += `
+                <tr>
+                    <td>${c.paciente}</td>
+                    <td>${c.fecha}</td>
+                    <td>${c.hora}</td>
+                </tr>
+            `;
+        });
+    }
+
+    cargarCitas();
+</script>
+
+</body>
+</html>
